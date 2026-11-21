@@ -10,4 +10,6 @@ public interface IAgenceService {
     List<Agence> afficherAgences();
     Agence afficherAgenceById(Long id);
     void supprimerAgenceById(Long id);
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+    void suivreNombreAgences();
 }

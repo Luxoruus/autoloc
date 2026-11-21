@@ -10,4 +10,8 @@ public interface IVehiculeService {
     List<Vehicule> afficherVehicules();
     Vehicule afficherVehiculeById(Long id);
     void supprimerVehiculeById(Long id);
+    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+    void actualiserEtatVehicule();
+    void genererRapportVehicules();
 }

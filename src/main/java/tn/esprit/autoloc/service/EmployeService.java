@@ -2,7 +2,9 @@ package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.EmployeRepository;
 
 import java.util.List;
@@ -11,6 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 public class EmployeService implements IEmployeService {
     private final EmployeRepository employeRepository;
+    private final AgenceRepository agenceRepository;
 
     @Override
     public Employe ajouterEmploye(Employe employe) {
@@ -35,5 +38,26 @@ public class EmployeService implements IEmployeService {
     @Override
     public void supprimerEmployeById(Long id) {
         employeRepository.deleteById(id);
+    }
+
+    @Override
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = employeRepository.findById(idEmploye).get();
+        employe.setAgence(null);
+
+        employeRepository.save(employe);
+        return employe;
+    }
+
+    @Override
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe employe = employeRepository.findById(idEmploye).get();
+        Agence agence = agenceRepository.findById(idAgence).get();
+
+        employe.setAgence(agence);
+
+        employeRepository.save(employe);
+
+        return employe;
     }
 }
