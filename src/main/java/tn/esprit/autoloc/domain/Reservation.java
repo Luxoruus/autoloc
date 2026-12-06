@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,12 +29,15 @@ public class Reservation {
     @Column(nullable = false)
     private StatutReservation statut;
 
+    @JsonIgnore
     @ManyToOne
     private Vehicule vehicule;
 
+    @JsonIgnore
     @ManyToOne
     private Client client;
 
+    @JsonIgnore
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private Contrat contrat;
 }

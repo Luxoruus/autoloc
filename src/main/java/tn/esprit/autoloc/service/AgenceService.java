@@ -62,4 +62,9 @@ public class AgenceService implements IAgenceService {
         System.out.println("=============================");
     }
 
+    @Override
+    public List<Agence> retournerAgencesParNomTerminantPar(String suffix) {
+        return agenceRepository.findByNomEndingWith(suffix);
+    }
+
 }

@@ -3,11 +3,14 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -91,6 +94,71 @@ public class VehiculeService implements IVehiculeService {
 
     }
 
+
+    @Override
+    public List<Vehicule> retournerVehiculesParMarque(String m) {
+        return vehiculeRepository.findByMarque(m);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesParCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesParMarqueContenant(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesParModeleCommencantPar(String prefix) {
+        return vehiculeRepository.findByModeleStartingWith(prefix);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesTarifSuperieur100() {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(BigDecimal.valueOf(100));
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesTarifInferieur50() {
+        return vehiculeRepository.findByTarifJournalierLessThan(BigDecimal.valueOf(50));
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesTarifSuperieurOuEgal80() {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(BigDecimal.valueOf(80));
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesParMarqueDisponibles(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesParMarqueTarifInf100(String marque) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, BigDecimal.valueOf(100));
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesDisponiblesTriesParTarifAsc() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> retournerVehiculesTriesParTarifDesc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
 
 }
 

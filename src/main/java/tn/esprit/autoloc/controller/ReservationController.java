@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -37,5 +38,15 @@ public class ReservationController {
     @DeleteMapping("/delete/{idReservation}")
     public void deleteReservation(@PathVariable Long idReservation){
         reservationService.supprimerReservationById(idReservation);
+    }
+
+    @GetMapping("/getByDateDebutAfter/{date}")
+    public List<Reservation> getReservationsByDateDebutAfter(@PathVariable LocalDate date) {
+        return reservationService.retournerReservationsDateDebutApres(date);
+    }
+
+    @GetMapping("/getByDateFinBefore/{date}")
+    public List<Reservation> getReservationsByDateFinBefore(@PathVariable LocalDate date) {
+        return reservationService.retournerReservationsDateFinAvant(date);
     }
 }

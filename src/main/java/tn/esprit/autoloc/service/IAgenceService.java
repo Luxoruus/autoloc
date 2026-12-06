@@ -12,4 +12,5 @@ public interface IAgenceService {
     void supprimerAgenceById(Long id);
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
     void suivreNombreAgences();
+    List<Agence> retournerAgencesParNomTerminantPar(String suffix);
 }
