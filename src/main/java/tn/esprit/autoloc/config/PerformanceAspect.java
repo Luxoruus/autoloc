@@ -6,11 +6,14 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+
+
+// I DID ADD THIS TO THE WORD AOP FILE OKKK , U NEED ONLY TO ADD THE TEST
 @Aspect
 @Component
 @Slf4j
 public class PerformanceAspect {
-    @Around("execution(* tn.esprit.autoloc.service.*(..))")
+    @Around("execution(* tn.esprit.autoloc.service.*.*(..))")
     public Object measurePerformance(ProceedingJoinPoint joinPoint)
             throws Throwable {
 
@@ -34,11 +37,5 @@ public class PerformanceAspect {
 
         return result;
     }
-
-
-
-
-
-
-
 }
+

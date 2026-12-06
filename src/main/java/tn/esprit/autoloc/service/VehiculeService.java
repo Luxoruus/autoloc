@@ -75,9 +75,8 @@ public class VehiculeService implements IVehiculeService {
 
     }
 
-// just this cron is for mon 22 buuut i neeeded to change it to the time u can test it fih bambino okkk got it
     @Override
-    @Scheduled(cron = "0 0 20 * * SAT")
+    @Scheduled(cron = "0 58 21 * * SAT")
     public void genererRapportVehicules() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
         System.out.println("========== RAPPORT VEHICULES ==========");

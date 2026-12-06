@@ -6,11 +6,13 @@ import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+
+// I DID ADD THIS TO THE WORD AOP FILE OKKK  U NEED ONLY TO ADD THE TEST
 @Aspect
 @Component
 @Slf4j
 public class ExceptionHandlingAspect {
-    @AfterThrowing(pointcut = "execution(* tn.esprit.autoloc.service.*(..))", throwing = "ex")
+    @AfterThrowing(pointcut = "execution(* tn.esprit.autoloc.service.*.*(..))", throwing = "ex")
     public void logException(JoinPoint joinPoint, Throwable ex) {
 
         String methodName = joinPoint.getSignature().getName();
