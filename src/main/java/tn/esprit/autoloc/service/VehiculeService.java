@@ -160,6 +160,16 @@ public class VehiculeService implements IVehiculeService {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
+    @Override
+    public List<Vehicule> retournerVehiculesParAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Object[]> compterVehiculesParAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+
 }
 
 

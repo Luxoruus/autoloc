@@ -28,4 +28,6 @@ public interface IVehiculeService {
     List<Vehicule> retournerVehiculesParMarqueTarifInf100(String marque);
     List<Vehicule> retournerVehiculesDisponiblesTriesParTarifAsc();
     List<Vehicule> retournerVehiculesTriesParTarifDesc();
+    List<Vehicule> retournerVehiculesParAgence(Long idAgence);
+    List<Object[]> compterVehiculesParAgence();
 }

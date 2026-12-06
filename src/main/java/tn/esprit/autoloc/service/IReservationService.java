@@ -13,4 +13,6 @@ public interface IReservationService {
     void supprimerReservationById(Long id);
     List<Reservation> retournerReservationsDateDebutApres(LocalDate date);
     List<Reservation> retournerReservationsDateFinAvant(LocalDate date);
+    List<Reservation> retournerReservationsParClient(Long idClient);
+    List<Object[]> compterReservationsParClient();
 }

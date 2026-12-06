@@ -114,4 +114,14 @@ public class VehiculeController {
     public List<Vehicule> getVehiculesTarifDesc() {
         return vehiculeService.retournerVehiculesTriesParTarifDesc();
     }
+
+    @GetMapping("/getByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.retournerVehiculesParAgence(idAgence);
+    }
+
+    @GetMapping("/countByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.compterVehiculesParAgence();
+    }
 }
